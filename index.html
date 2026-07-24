@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic record</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main>
+
+    <section id="setup-screen" class="card-form" style="display:none;">
+      <h1 class="form-title">Set up your academic record</h1>
+      <p class="form-hint">This is filled in once. Everything is saved in your browser, nothing is sent anywhere.</p>
+
+      <div class="form-grid">
+        <label>Full name<input id="setup-name" type="text" placeholder="e.g. Ahmed Yusuf" /></label>
+        <label>Student ID<input id="setup-id" type="text" placeholder="e.g. B6EN514" /></label>
+        <label>University<input id="setup-university" type="text"
+            placeholder="e.g. Somali National University" /></label>
+        <label>Program / major<input id="setup-program" type="text"
+            placeholder="e.g. Bachelor Electrical Engineering" /></label>
+        <label>Batch / entry year<input id="setup-batch" type="text" placeholder="e.g. 6" /></label>
+        <label>Number of semesters<input id="setup-sem-count" type="number" min="1" max="14" value="8" /></label>
+      </div>
+
+      <button id="setup-submit" class="btn btn-primary">Create my record</button>
+
+      <p class="form-hint" style="margin-top:1rem;">
+        Already have a backup file? <button id="setup-import-btn" class="btn-link" type="button">Import it
+          instead</button>
+      </p>
+    </section>
+
+    <div id="dashboard" style="display:none;">
+
+      <section class="header-card">
+        <div class="header-top">
+          <div>
+            <p class="header-eyebrow" id="header-university"></p>
+            <p class="header-subline" id="header-program"></p>
+            <p class="header-name" id="header-name"></p>
+          </div>
+          <div>
+            <p class="header-gpa-label">CGPA</p>
+            <p class="header-gpa-value" id="header-gpa-value"></p>
+          </div>
+        </div>
+
+        <div class="header-facts">
+          <div>
+            <p class="fact-label">Student ID</p>
+            <p class="fact-value" id="fact-id"></p>
+          </div>
+          <div>
+            <p class="fact-label">Batch</p>
+            <p class="fact-value" id="fact-batch"></p>
+          </div>
+          <div>
+            <p class="fact-label">Total courses</p>
+            <p class="fact-value" id="fact-total"></p>
+          </div>
+          <div>
+            <p class="fact-label">Best semester</p>
+            <p class="fact-value" id="fact-best"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button id="settings-toggle" class="btn">Settings</button>
+        <button id="export-btn" class="btn">Export backup</button>
+        <button id="import-btn" class="btn">Import backup</button>
+        <button id="reset-btn" class="btn btn-danger">Reset all data</button>
+      </div>
+
+      <section id="settings-panel" class="card-form" style="display:none;">
+        <h2 class="form-title">Profile</h2>
+        <div class="form-grid">
+          <label>Full name<input id="settings-name" type="text" /></label>
+          <label>Student ID<input id="settings-id" type="text" /></label>
+          <label>University<input id="settings-university" type="text" /></label>
+          <label>Program / major<input id="settings-program" type="text" /></label>
+          <label>Batch / entry year<input id="settings-batch" type="text" /></label>
+        </div>
+        <button id="settings-save-profile" class="btn btn-primary">Save profile</button>
+
+        <h2 class="form-title" style="margin-top:1.5rem;">Grading scale</h2>
+        <p class="form-hint">Grade letters and how many GPA points each is worth. Add or remove rows to match your
+          university.</p>
+        <div id="grade-scale-editor"></div>
+        <button id="add-grade-row" class="btn" style="margin-top:8px;">Add grade</button>
+        <button id="settings-save-scale" class="btn btn-primary" style="margin-top:8px;">Save grading scale</button>
+
+        <h2 class="form-title" style="margin-top:1.5rem;">Semesters</h2>
+        <button id="add-semester-btn" class="btn">Add another semester</button>
+      </section>
+
+      <section class="chart-section">
+        <p class="section-label">GPA by semester</p>
+        <div class="chart-wrap">
+          <canvas id="gpaChart" role="img" aria-label="Line chart of GPA across semesters"></canvas>
+        </div>
+      </section>
+
+      <div class="search-wrap">
+        <input id="course-search" type="text" placeholder="Search a course or semester..." />
+        <button id="search-clear" type="button" aria-label="Clear search" title="Clear search">&times;</button>
+      </div>
+
+      <div id="semester-list"></div>
+
+      <footer class="page-footer">Calculated and designed by Abdinasir Mohamed Ali</footer>
+
+    </div>
+
+    <input type="file" id="file-input" accept="application/json" style="display:none;" />
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
